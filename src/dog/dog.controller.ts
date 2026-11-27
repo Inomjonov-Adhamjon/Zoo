@@ -1,6 +1,5 @@
-import { Controller, Get, Param, Query, Req, Res } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query, Req, Res } from '@nestjs/common';
 import { DogService } from './dog.service';
-import type { Request } from "express"
 
 
 @Controller('dog')
@@ -18,4 +17,9 @@ export class DogController {
         console.log("query", query);
         return this.dogService.introduce();
     }
+     @Post('edit')
+      public modifyDetail(@Body() body: any, @Query() query: any): string {
+        console.log('body:', body);
+        return this.dogService.modifyDetail();
+      }
 }
